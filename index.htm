@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشاكل الشباب وحلولها من الكتاب المقدس</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #111;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(to bottom, #111, #222);
+      transition: opacity 1s ease;
+    }
+
+    .bg-overlay.heaven {
+      background: linear-gradient(to top left, #003366, #66ccff);
+      background-image: url('./the\ sign.jpg');
+      background-size: cover;
+      background-position: left;
+      background-blend-mode: overlay;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-button {
+      background-color: #444;
+      color: #fff;
+      padding: 10px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.9);
+      min-width: 220px;
+      border-radius: 8px;
+      z-index: 1;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      padding: 0.5rem;
+    }
+
+    .dropdown-content button {
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      color: #ccc;
+      text-align: right;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .dropdown-content button:hover {
+      background-color: #333;
+      color: #fff;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .container {
+      max-width: 700px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .container.visible {
+      opacity: 1;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .problem {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    button.main-button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    button.main-button:hover {
+      background-color: #0056b3;
+    }
+
+    .verse {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .verse.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    .video-section {
+      margin-top: 3rem;
+      width: 100%;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .video-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #66ccff;
+    }
+
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.1);
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-overlay" id="bg"></div>
+  <div class="sidebar">
+    <div class="dropdown">
+      <button class="dropdown-button">المشاكل</button>
+      <div class="dropdown-content" id="problemList"></div>
+    </div>
+  </div>
+
+  <div class="container" id="content">
+    <h1 id="title"></h1>
+    <p class="problem" id="problem"></p>
+    <button class="main-button" onclick="showAnswer()">أعرفك اكتر؟</button>
+    <button class="main-button" onclick="nextProblem()">التالي</button>
+    <p class="verse" id="verse"></p>
+  </div>
+
+  <!-- قسم الفيديو -->
+<!-- قسم الفيديو -->
+<div class="video-section">
+  <h2>فيديو تحفيزي من الكتاب المقدس</h2>
+  <div class="video-container" style="padding: 0; height: auto;">
+    <video controls width="100%" style="border-radius: 15px; box-shadow: 0 0 15px rgba(255,255,255,0.1);">
+      <source src="Whatsapp Video 2025-08-01 At 12.43.52 A8eeb30a.mp4" type="video/mp4">
+      المتصفح لا يدعم تشغيل هذا الفيديو.
+    </video>
+  </div>
+</div>
+
+
+  <script>
+ const problems = [
+  {
+    title: "الأزمات النفسية وأسبابها",
+    text: "ضغوط الحياة، التوقعات العالية من النفس أو الآخرين، والمقارنات المستمرة ممكن تسبب أزمات نفسية صعبة.",
+    verse: `الأزمات النفسية:\nهي مواقف مفاجئة وصعبة بتأثر على نفسية الإنسان وبتخليه يفقد توازنه النفسي ويحس بتعب.
+وفي الكتاب المقدس وصفها يعقوب و قال: "أَيَّامُ سِنِي غُرْبَتِي مِئَةٌ وَثَلاَثُونَ سَنَةً. قَلِيلَةً وَرَدِيَّةٌ كَانَتْ أَيَّامُ سِنِي حَيَاتِي" (تك 47:9)
+\nربنا يسوع جه علشان يشاركنا في الأحزان دي: "رَجُلُ أَوْجَاعٍ وَمُخْتَبِرُ الْحَزَنِ... مُحْتَقَرٌ فَلَمْ نَعْتَدَّ بِهِ." (إش 53:3)
+\nأسباب الأزمات النفسية:\n
+1- التغيير المفاجئ يؤدي للضغط النفسي.\n
+2- الاحتكاكات اليومية، والمسيح قال: "وَلِمَاذَا تَنْظُرُ الْقَذَى الَّذِي فِي عَيْنِ أَخِيكَ..." (مت 7:3)\n
+3- فقدان القدرة على التحكم، مثل يوسف.\n
+4- فقدان الأمل، والحل في الرجاء: "اِحْمَدُوا الرَّبَّ لأَنَّهُ صَالِحٌ..." (مز 136:1)\n
+5- الإحساس بالرفض، والحل في محبة الله: "أَنَا أَشْفِي ارْتِدَادَهُمْ. أُحِبُّهُمْ فَضْلاً." (هو 14:4)`
+  },
+  {
+    title: "الاكتئاب: أعراضه، مخاطره، وهزيمته",
+    text: "الاكتئاب بيظهر كحزن دائم، فقدان الشغف، ضعف في الطاقة، أو حتى أفكار سلبية مستمرة، لكن ممكن يُهزم بالصلاة والمساندة.",
+    verse: `الاكتئاب هو حالة من الحزن الشديد بدون سبب محدد.\n
+أعراضه: تغير في الشهية، ضعف النشاط، عدم المبالاة.\n
+مخاطره: فشل، علاقات متوترة، إدمان، حتى الانتحار.\n
+خطوات هزيمته:\n
+1- ارفض الإحباط: "هَادِمِينَ ظُنُونًا... مُسْتَأْسِرِينَ كُلَّ فِكْرٍ إِلَى طَاعَةِ الْمَسِيحِ" (2كو 10:5)\n
+2- ارفض الوحدة: "لَسْتُ وَحْدِي لأَنَّ الآبَ مَعِي" (يو 16:32)\n
+الوحدة مع الله بتديك علاقة حية وأمان وسلام.`
+  },
+  {
+    title: "عدم تقدير النفس: أسبابه وطريقة تجاوزه",
+    text: "أوقات كتير بنحس إننا مش مهمين، أو إننا مش كفاية. لكن الله شايفنا بصورة مختلفة تمامًا.",
+    verse: `عدم تقدير النفس ممكن يبدأ من تجارب الطفولة أو المقارنة المستمرة بالآخرين.\n
+لكن الكتاب بيعلن حب غير مشروط من الله:\n
+"أكرم وأعزّ في عينيَّ، وقد أحببتك" (إش 43:4)\n
+الله شايفك غالي ومحبوب، قيمتك فيه مش في نظرة الناس ليك.`
+  },
+  {
+    title: "الرضا بالأمر الواقع",
+    text: "كتير بنرضى بظروف مش مناسبة خوفًا من التغيير أو الإحساس إن مفيش أمل، لكن الله عنده خطط أفضل.",
+    verse: `هل الأمر الواقع يسبب الاكتئاب؟\n
+أحيانًا بنحس بالورطة، لكن الله يعد بابًا آخر:\n
+"قد جعلت أمامك باباً مفتوحاً..." (رؤ 3:8)\n
+"يفتح ولا أحد يغلق..." (رؤ 3:7)\n
+مثال: يونان وسط الحوت، رجع لربنا وتغير (يونان 2:1)\n
+الله أحيانًا يغلق باب ليقودك للتوبة والنمو الداخلي.\n
+وسيلة هزيمة الاكتئاب هي أن ترى الأبواب التي يفتحها الله بعد الإغلاق.\n
+"دخلنا في النار والماء ثم أخرجتنا إلى الخصب" (مز 66:11-12)`
+  },
+  {
+    title: "أنواع الاكتئاب وهزيمته بمساعدة الآخرين",
+    text: "الاكتئاب ليه أنواع مختلفة، ومحتاجين بعض عشان نقدر نواجهه. الدعم مهم زيه زي الإيمان.",
+    verse: `النوع الأول: اكتئاب الخطية\n
+مثال قايين بعد القتل (تك 4:12)\n
+مثال داود بعد الزنا: "يدك ثقلت عليّ... رد لي بهجة خلاصك" (مز 32 و51)\n
+الحل: الرجوع إلى الله زي الابن الضال (لو 15:23)\n
+\nالنوع الثاني: الاكتئاب المرضي\n
+ليه أسباب نفسية وكيميائية، ويحتاج علاج روحي وطبي.\n
+\nمساعدة الآخرين تهزم الاكتئاب:\n
+"تُحِبُّ الرَّبَّ إِلهَكَ... وَتُحِبُّ قَرِيبَكَ كَنَفْسِكَ" (مت 22:37-39)\n
+لما تخرج من ذاتك وتسعد غيرك، ربنا يفرّح قلبك ويشفيك.`
+  }
+];
+
+
+    let index = 0;
+    let shown = false;
+
+    const title = document.getElementById("title");
+    const problem = document.getElementById("problem");
+    const verse = document.getElementById("verse");
+    const container = document.getElementById("content");
+    const problemList = document.getElementById("problemList");
+    const bg = document.getElementById("bg");
+
+    problems.forEach((item, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = item.title;
+      btn.onclick = () => switchTo(i);
+      problemList.appendChild(btn);
+    });
+
+    function switchTo(i) {
+      index = i;
+      shown = false;
+      bg.classList.remove('heaven');
+      container.classList.remove("visible");
+      verse.classList.remove("visible");
+      setTimeout(() => {
+        title.textContent = "مشكلة: " + problems[index].title;
+        problem.textContent = problems[index].text;
+        verse.textContent = "";
+        container.classList.add("visible");
+      }, 300);
+    }
+
+    function showAnswer() {
+      if (!shown) {
+        bg.classList.add('heaven');
+        verse.textContent = problems[index].verse;
+        setTimeout(() => {
+          verse.classList.add("visible");
+        }, 200);
+        shown = true;
+      }
+    }
+
+    function nextProblem() {
+      switchTo((index + 1) % problems.length);
+    }
+
+    switchTo(0);
+  </script>
+</body>
+</html>
